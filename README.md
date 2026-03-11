@@ -61,6 +61,38 @@ Example output:
 It is currently 72ºF, and partly cloudy in Beverly Hills, California.
 ```
 
+### `forecast`
+
+Display a multi-day weather forecast (high/low temperature and conditions).
+
+```bash
+# Use your current location (IP-based), default 5 days
+python -m weather forecast
+
+# Look up a specific US ZIP code
+python -m weather forecast --zipcode 90210
+
+# Specify the number of forecast days (1-7)
+python -m weather forecast --zipcode 10001 --days 3
+```
+
+Example output:
+```
+Forecast for New York City, New York:
+
+Tuesday, June 11:
+  High: 75ºF, Low: 60ºF
+  Conditions: Sunny
+
+Wednesday, June 12:
+  High: 72ºF, Low: 58ºF
+  Conditions: Partly cloudy
+
+Thursday, June 13:
+  High: 68ºF, Low: 55ºF
+  Conditions: Slight rain
+```
+
 ## APIs Used
 
 All APIs are free and require no registration or API keys:
@@ -71,6 +103,15 @@ All APIs are free and require no registration or API keys:
 | ZIP code lookup | [zippopotam.us](https://api.zippopotam.us) |
 | Weather data | [open-meteo.com](https://open-meteo.com) |
 
+## Testing
+
+Install the development dependencies and run `pytest`:
+
+```bash
+python3 -m pip install -r dev-requirements.txt
+pytest
+```
+
 ## Project Structure
 
 ```
@@ -79,6 +120,10 @@ weather/
 ├── __main__.py   # entry point (python -m weather)
 ├── api.py        # API interaction logic
 └── cli.py        # Click commands
+tests/
+├── __init__.py
+└── test_forecast.py  # tests for the forecast command
 requirements.txt
+dev-requirements.txt
 ```
 
