@@ -1,14 +1,14 @@
 # copilot-agent-weather-demo
 
-A command line weather application written in Python using [Click](https://click.palletsprojects.com/).
+Arrr! A command-line weather matey written in Python usin' [Click](https://click.palletsprojects.com/).
 
-## Prerequisites
+## What Ye Need Afore Sailin'
 
 - Python 3.7+
 
-## Installation
+## Hoistin' the Riggin' (Installation)
 
-1. Create and activate a virtual environment:
+1. Create and activate a virtual environment, matey:
 
 ```bash
 python3 -m venv venv
@@ -16,7 +16,7 @@ source venv/bin/activate   # macOS/Linux
 venv\Scripts\activate      # Windows
 ```
 
-2. Install dependencies:
+2. Install yer dependencies:
 
 ```bash
 python3 -m pip install -r requirements.txt
@@ -24,46 +24,46 @@ python3 -m pip install -r requirements.txt
 
 ## Usage
 
-Run the CLI with `python -m weather`:
+Set sail with the CLI using `python -m weather`:
 
 ### `where-is`
 
-Display the city and state for a location.
+Show the city and state fer a location.
 
 ```bash
-# Use your current location (IP-based)
+# Use yer current location (IP-based)
 python -m weather where-is
 
 # Look up a specific US ZIP code
 python -m weather where-is --zipcode 10001
 ```
 
-Example output:
+Sample ship's log:
 ```
-Your current location is Austin, Texas.
-10001 is in New York City, New York.
+Yer current location be Austin, Texas.
+10001 be in New York City, New York.
 ```
 
 ### `current`
 
-Display the current temperature (°F) and weather conditions.
+Show the current temperature (°F) and weather conditions.
 
 ```bash
-# Use your current location (IP-based)
+# Use yer current location (IP-based)
 python -m weather current
 
 # Look up a specific US ZIP code
 python -m weather current --zipcode 90210
 ```
 
-Example output:
+Sample ship's log:
 ```
-It is currently 72ºF, and partly cloudy in Beverly Hills, California.
+It be currently 72ºF, and partly cloudy in Beverly Hills, California.
 ```
 
-## APIs Used
+## APIs Ye Be Usin'
 
-All APIs are free and require no registration or API keys:
+All APIs be free and need no registration or API keys:
 
 | Purpose | API |
 |---|---|
@@ -71,7 +71,7 @@ All APIs are free and require no registration or API keys:
 | ZIP code lookup | [zippopotam.us](https://api.zippopotam.us) |
 | Weather data | [open-meteo.com](https://open-meteo.com) |
 
-## Project Structure
+## Ship's Structure
 
 ```
 weather/
@@ -81,4 +81,3 @@ weather/
 └── cli.py        # Click commands
 requirements.txt
 ```
-
