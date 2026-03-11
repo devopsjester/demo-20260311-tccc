@@ -77,3 +77,56 @@ def get_weather(lat, lon):
         return temperature, condition
     except requests.RequestException as e:
         raise RuntimeError(f"Failed to fetch weather data: {e}")
+
+
+def get_forecast(lat, lon, days=5):
+    """Return a list of daily forecast dicts for the given coordinates.
+
+    Each dict contains:
+        - date (str): ISO date string, e.g. "2024-06-11"
+        - high (int): High temperature in Fahrenheit
+        - low (int): Low temperature in Fahrenheit
+        - condition (str): Weather condition description
+
+    Args:
+        lat (float): Latitude of the location.
+        lon (float): Longitude of the location.
+        days (int): Number of forecast days (1-7). Defaults to 5.
+
+    Returns:
+        list[dict]: A list of daily forecast dictionaries.
+
+    Raises:
+        RuntimeError: If the API request fails.
+    """
+    try:
+        url = (
+            "https://api.open-meteo.com/v1/forecast"
+            f"?latitude={lat}&longitude={lon}"
+            "&daily=temperature_2m_max,temperature_2m_min,weathercode"
+            "&temperature_unit=fahrenheit"
+            "&timezone=auto"
+            f"&forecast_days={days}"
+        )
+        resp = requests.get(url, timeout=10)
+        resp.raise_for_status()
+        data = resp.json()
+        daily = data["daily"]
+        forecast = []
+        for date, high, low, code in zip(
+            daily["time"],
+            daily["temperature_2m_max"],
+            daily["temperature_2m_min"],
+            daily["weathercode"],
+        ):
+            forecast.append(
+                {
+                    "date": date,
+                    "high": round(high),
+                    "low": round(low),
+                    "condition": WMO_CODES.get(code, "unknown conditions"),
+                }
+            )
+        return forecast
+    except requests.RequestException as e:
+        raise RuntimeError(f"Failed to fetch forecast data: {e}")
